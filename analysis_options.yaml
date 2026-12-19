@@ -9,6 +9,12 @@ analyzer:
     # which broke any naive CI gate that runs the root form. Measured after
     # this exclusion: 0 problems at the repo root.
     - probe/**
+    - build/**
+    - android/**
+    - ios/**
+    - windows/**
+    - macos/**
+    - linux/**
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
