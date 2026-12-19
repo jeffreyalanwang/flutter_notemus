@@ -7,6 +7,8 @@ repository: https://github.com/alessonqueirozdev-hub/flutter_notemus
 issue_tracker: https://github.com/alessonqueirozdev-hub/flutter_notemus/issues
 documentation: https://pub.dev/documentation/flutter_notemus/latest/
 
+resolution: workspace
+
 topics:
   - flutter
   - music
