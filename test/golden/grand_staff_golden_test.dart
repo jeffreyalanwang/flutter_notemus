@@ -281,6 +281,36 @@ void main() {
     );
   });
 
+  StaffGroup grandStaff({int notesPerMeasure = 4, required int measureCount}) {
+    List<Note> ns({
+      required int count,
+      required int baseOct,
+      String start = 'C',
+    }) {
+      const steps = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+      return List.generate(count, (i) => n(steps[i % steps.length], baseOct));
+    }
+
+    Staff hand(ClefType clef, int baseOct) {
+      final measures = List.generate(measureCount, (mi) {
+        final m = Measure();
+        if (mi == 0) {
+          m
+            ..add(Clef(clefType: clef))
+            ..add(TimeSignature(numerator: notesPerMeasure, denominator: 4));
+        }
+        ns(count: notesPerMeasure, baseOct: baseOct).forEach(m.add);
+        return m;
+      });
+      return Staff(measures: measures);
+    }
+
+    return StaffGroup(
+      staves: [hand(ClefType.treble, 5), hand(ClefType.bass, 3)],
+      bracket: BracketType.brace,
+    );
+  }
+
   testWidgets('multi-system grand staff — wraps into stacked systems', (
     tester,
   ) async {
@@ -290,27 +320,7 @@ void main() {
 
     // Eight measures of four quarters each: too wide for one line at 620px,
     // so the grand staff must wrap into several stacked systems.
-    Staff hand(ClefType clef, int baseOct) {
-      final measures = <Measure>[];
-      for (var mi = 0; mi < 8; mi++) {
-        final m = Measure();
-        if (mi == 0) {
-          m
-            ..add(Clef(clefType: clef))
-            ..add(TimeSignature(numerator: 4, denominator: 4));
-        }
-        for (final step in ['C', 'D', 'E', 'F']) {
-          m.add(n(step, baseOct));
-        }
-        measures.add(m);
-      }
-      return Staff(measures: measures);
-    }
-
-    final group = StaffGroup(
-      staves: [hand(ClefType.treble, 5), hand(ClefType.bass, 3)],
-      bracket: BracketType.brace,
-    );
+    final group = grandStaff(measureCount: 8);
 
     await tester.pumpWidget(
       MaterialApp(
@@ -346,6 +356,52 @@ void main() {
     await expectLater(
       find.byKey(kGoldenBoundaryKey),
       matchesGoldenFile('goldens/grand_staff_multisystem.png'),
+    );
+  });
+
+  testWidgets('single-measure grand staff — overflows horizontally as single line', (
+    tester,
+  ) async {
+    const size = Size(620, 560);
+    await tester.binding.setSurfaceSize(size);
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    final group = grandStaff(measureCount: 1, notesPerMeasure: 64);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: Scaffold(
+          backgroundColor: Colors.white,
+          body: Center(
+            child: RepaintBoundary(
+              key: kGoldenBoundaryKey,
+              child: Container(
+                width: size.width,
+                height: size.height,
+                color: Colors.white,
+                child: CustomPaint(
+                  size: size,
+                  painter: GrandStaffPainter(
+                    staffGroup: group,
+                    staffSpace: 11.0,
+                    metadata: SmuflMetadata(),
+                    theme: const MusicScoreTheme(),
+                    availableWidth: size.width,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    await expectLater(
+      find.byKey(kGoldenBoundaryKey),
+      matchesGoldenFile('goldens/grand_staff_singleline.png'),
     );
   });
 
