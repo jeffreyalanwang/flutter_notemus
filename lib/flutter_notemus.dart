@@ -35,6 +35,7 @@ import 'package:flutter/foundation.dart';
 // Flutter >=3.0.0, so it stays on the framework's own library for now.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+
 import 'core/core.dart'; // Musical model types live in core/
 import 'src/interaction/score_hit_tester.dart';
 import 'src/interaction/score_taps.dart';
@@ -76,6 +77,7 @@ export 'package:notemus_core/notemus_core.dart'
         GlyphMetrics,
         GlyphBox,
         SmuflJsonGlyphMetrics;
+
 // The rest of MIDI: the method-channel backend for the native audio plugins.
 export 'midi.dart';
 
@@ -127,7 +129,7 @@ export 'src/layout/collision_detector.dart';
 export 'src/interaction/score_hit_tester.dart';
 export 'src/interaction/score_taps.dart' show ScoreNoteTap, ScoreMeasureTap;
 export 'src/widgets/grand_staff.dart'
-    show GrandStaff, GrandStaffPlayheadPainter, ScoreView;
+    show RawWidthGrandStaff, GrandStaff, GrandStaffPlayheadPainter, ScoreView;
 export 'src/widgets/playhead_layer.dart' show MusicScorePlayheadPainter;
 export 'src/widgets/chord_diagram.dart' show ChordDiagram, ChordDiagramPainter;
 export 'src/widgets/paged_score.dart'
