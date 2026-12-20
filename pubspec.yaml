@@ -21,7 +21,7 @@ screenshots:
     path: assets/readme/screenshot-smufl-detail.png
 
 environment:
-  sdk: ^3.8.1
+  sdk: ^3.13.0
   flutter: ">=3.0.0"
 
 # A pub workspace: the pure-Dart core lives in packages/notemus_core and is

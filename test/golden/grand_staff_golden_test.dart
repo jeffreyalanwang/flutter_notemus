@@ -359,51 +359,99 @@ void main() {
     );
   });
 
-  testWidgets('single-measure grand staff — overflows horizontally as single line', (
-    tester,
-  ) async {
-    const size = Size(620, 560);
-    await tester.binding.setSurfaceSize(size);
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+  testWidgets(
+    'single-measure grand staff — overflows horizontally as single line',
+    (tester) async {
+      const size = Size(620, 560);
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
 
-    final group = grandStaff(measureCount: 1, notesPerMeasure: 64);
+      final group = grandStaff(measureCount: 1, notesPerMeasure: 64);
 
-    await tester.pumpWidget(
-      MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: Scaffold(
-          backgroundColor: Colors.white,
-          body: Center(
-            child: RepaintBoundary(
-              key: kGoldenBoundaryKey,
-              child: Container(
-                width: size.width,
-                height: size.height,
-                color: Colors.white,
-                child: CustomPaint(
-                  size: size,
-                  painter: GrandStaffPainter(
-                    staffGroup: group,
-                    staffSpace: 11.0,
-                    metadata: SmuflMetadata(),
-                    theme: const MusicScoreTheme(),
-                    availableWidth: size.width,
+      await tester.pumpWidget(
+        MaterialApp(
+          debugShowCheckedModeBanner: false,
+          home: Scaffold(
+            backgroundColor: Colors.white,
+            body: Center(
+              child: RepaintBoundary(
+                key: kGoldenBoundaryKey,
+                child: Container(
+                  width: size.width,
+                  height: size.height,
+                  color: Colors.white,
+                  child: CustomPaint(
+                    size: size,
+                    painter: GrandStaffPainter(
+                      staffGroup: group,
+                      staffSpace: 11.0,
+                      metadata: SmuflMetadata(),
+                      theme: const MusicScoreTheme(),
+                      availableWidth: size.width,
+                    ),
                   ),
                 ),
               ),
             ),
           ),
         ),
-      ),
-    );
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 50));
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
 
-    await expectLater(
-      find.byKey(kGoldenBoundaryKey),
-      matchesGoldenFile('goldens/grand_staff_singleline.png'),
-    );
-  });
+      await expectLater(
+        find.byKey(kGoldenBoundaryKey),
+        matchesGoldenFile('goldens/grand_staff_singleline.png'),
+      );
+    },
+  );
+
+  testWidgets(
+    'infinite-width grand staff — overflows horizontally as single line',
+    (tester) async {
+      const size = Size(620, 560);
+      await tester.binding.setSurfaceSize(size);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
+      final group = grandStaff(measureCount: 8);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          debugShowCheckedModeBanner: false,
+          home: Scaffold(
+            backgroundColor: Colors.white,
+            body: Center(
+              child: RepaintBoundary(
+                key: kGoldenBoundaryKey,
+                child: Container(
+                  width: size.width,
+                  height: size.height,
+                  color: Colors.white,
+                  child: CustomPaint(
+                    size: size,
+                    painter: GrandStaffPainter(
+                      staffGroup: group,
+                      staffSpace: 11.0,
+                      metadata: SmuflMetadata(),
+                      theme: const MusicScoreTheme(),
+                      availableWidth: .infinity,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+
+      await expectLater(
+        find.byKey(kGoldenBoundaryKey),
+        matchesGoldenFile('goldens/grand_staff_infinite_width.png'),
+      );
+    },
+  );
 
   testWidgets('SATB choir — four staves under one bracket', (tester) async {
     const size = Size(760, 520);
