@@ -434,7 +434,7 @@ void main() {
                       staffSpace: 11.0,
                       metadata: SmuflMetadata(),
                       theme: const MusicScoreTheme(),
-                      availableWidth: .infinity,
+                      availableWidth: double.infinity,
                     ),
                   ),
                 ),
